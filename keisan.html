@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>筋トレ計算機｜1RM・重量換算表・BIG3合計・PFCをまとめて計算</title>
+<meta name="description" content="挙げた重量と回数から1RM（最大挙上重量）を計算。%ごとの重量表、BIG3合計と体重比、増量・減量の目安カロリーとPFCまで、ジムでスマホから使える無料の筋トレ計算機です。">
+<link rel="canonical" href="https://seijise0628-collab.github.io/keisan.html">
+<meta property="og:title" content="筋トレ計算機｜1RM・重量表・BIG3・PFC">
+<meta property="og:description" content="重量と回数を入れるだけ。1RM、%重量表、BIG3合計、PFCを一画面で。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://seijise0628-collab.github.io/keisan.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"筋トレ計算機","url":"https://seijise0628-collab.github.io/keisan.html","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"1RMはどうやって計算していますか？","acceptedAnswer":{"@type":"Answer","text":"エプリー式（重量×(1+回数÷30)）とブジツキー式（重量×36÷(37−回数)）の平均を出しています。10回を超えると誤差が大きくなるので、2〜10回で挙げた記録を入れるのがおすすめです。"}},
+{"@type":"Question","name":"1RMを実際に測らなくても大丈夫ですか？","acceptedAnswer":{"@type":"Answer","text":"はい。計算値は目安なので、毎回の重量設定には十分使えます。本当の1RMを測るときは、補助者をつけて安全に行ってください。"}},
+{"@type":"Question","name":"たんぱく質はどれくらい取ればいいですか？","acceptedAnswer":{"@type":"Answer","text":"筋肉を増やしたい人向けの目安として、体重1kgあたり1.6〜2.2gがよく使われます。この計算機では、選んだ係数×体重で出しています。持病がある人は医師に相談してください。"}}
+]}
+</script>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#2a2f3a;--ink:#f2f4f7;--sub:#9aa3b2;--acc:#ff6a3d;--acc2:#ffd23d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.7;font-size:16px}
+header{padding:28px 18px 10px;max-width:760px;margin:auto}
+h1{font-size:24px;margin:0 0 6px;line-height:1.35}
+h1 b{color:var(--acc)}
+.lead{color:var(--sub);font-size:14px;margin:0}
+nav.tabs{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.tabs div{max-width:760px;margin:auto;display:flex;gap:6px;overflow-x:auto;padding:10px 14px}
+nav.tabs a{flex:none;color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+main{max-width:760px;margin:auto;padding:8px 14px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+h2{font-size:19px;margin:0 0 4px}
+h2 small{font-size:12px;color:var(--sub);font-weight:400;margin-left:6px}
+.desc{color:var(--sub);font-size:13px;margin:0 0 12px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+label{flex:1 1 140px;font-size:12px;color:var(--sub);font-weight:700}
+input,select{width:100%;margin-top:4px;background:#0b0d11;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:18px;font-weight:700}
+.big{margin-top:14px;padding:14px;border-radius:12px;background:linear-gradient(135deg,#2a1a14,#1c1a12);border:1px solid #4a2c20;text-align:center}
+.big .v{font-size:40px;font-weight:900;color:var(--acc2);line-height:1.1}
+.big .k{font-size:12px;color:var(--sub)}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--sub);font-size:12px;font-weight:700}
+td.hl{color:var(--acc2);font-weight:800}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{background:#0b0d11;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px}
+.note{font-size:12px;color:var(--sub);margin-top:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.grid3 div{background:#0b0d11;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.grid3 b{display:block;font-size:22px;color:var(--acc2)}
+.grid3 span{font-size:11px;color:var(--sub)}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{font-weight:700;cursor:pointer}
+footer{max-width:760px;margin:auto;padding:0 18px 40px;color:var(--sub);font-size:12px}
+footer a{color:var(--sub)}
+</style>
+</head>
+<body>
+<header>
+  <h1><b>筋トレ計算機</b><br>1RM・重量表・BIG3・PFC</h1>
+  <p class="lead">ジムでスマホから使う前提で作った、無料の計算ツールです。入力すると、その場で結果が変わります。</p>
+</header>
+<nav class="tabs"><div>
+  <a href="#rm">1RM計算</a><a href="#table">%重量表</a><a href="#big3">BIG3合計</a><a href="#plate">プレート</a><a href="#pfc">カロリー・PFC</a><a href="#faq">よくある質問</a>
+</div></nav>
+<main>
+
+<section id="rm">
+  <h2>1RM（最大挙上重量）計算<small>重量×回数から</small></h2>
+  <p class="desc">その日いちばん重く挙げたセットの重量と回数を入れてください。2〜10回の記録がいちばん正確です。</p>
+  <div class="row">
+    <label>重量（kg）<input id="w" type="number" inputmode="decimal" value="100" step="0.5"></label>
+    <label>回数<input id="r" type="number" inputmode="numeric" value="5" min="1" max="20"></label>
+  </div>
+  <div class="big"><div class="k">推定1RM</div><div class="v" id="rmv">-</div><div class="k" id="rmsub"></div></div>
+  <table id="repTable"><thead><tr><th>回数</th><th>挙げられる目安</th><th>使いどころ</th></tr></thead><tbody></tbody></table>
+  <p class="note">エプリー式とブジツキー式の平均です。種目や人によって数kgずれるので、目安として使ってください。</p>
+</section>
+
+<section id="table">
+  <h2>%重量表<small>1RMの何%で組むか</small></h2>
+  <p class="desc">プログラムに「80%×5回」のように書かれているときの重量です。2.5kg刻みに丸めた重量も出します。</p>
+  <div class="row">
+    <label>1RM（kg）<input id="orm" type="number" inputmode="decimal" value="120" step="0.5"></label>
+    <label>丸め<select id="rnd"><option value="2.5">2.5kg刻み</option><option value="1.25">1.25kg刻み</option><option value="5">5kg刻み</option><option value="0">丸めない</option></select></label>
+  </div>
+  <table id="pctTable"><thead><tr><th>%</th><th>重量</th><th>丸めた重量</th><th>目安の回数</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section id="big3">
+  <h2>BIG3合計と体重比<small>ベンチ・スクワット・デッド</small></h2>
+  <p class="desc">3種目のベスト（または推定1RM）と体重を入れると、合計と体重の何倍かを出します。</p>
+  <div class="row">
+    <label>ベンチ（kg）<input id="b3b" type="number" inputmode="decimal" value="100"></label>
+    <label>スクワット（kg）<input id="b3s" type="number" inputmode="decimal" value="130"></label>
+    <label>デッド（kg）<input id="b3d" type="number" inputmode="decimal" value="160"></label>
+    <label>体重（kg）<input id="b3w" type="number" inputmode="decimal" value="75"></label>
+  </div>
+  <div class="grid3">
+    <div><b id="tot">-</b><span>合計（kg）</span></div>
+    <div><b id="ratio">-</b><span>体重の何倍</span></div>
+    <div><b id="next">-</b><span>次の大台まで</span></div>
+  </div>
+  <table id="b3Table"><thead><tr><th>種目</th><th>体重比</th><th>合計に占める割合</th></tr></thead><tbody></tbody></table>
+  <p class="note">体重比は、体格の違う人どうしで強さを比べるときの目安です。性別・年齢・ルール（ベルトの有無など）で大きく変わります。</p>
+</section>
+
+<section id="plate">
+  <h2>プレートの付け方<small>片側に何を付けるか</small></h2>
+  <p class="desc">目標の重量を入れると、片側に付けるプレートを大きい順に出します。</p>
+  <div class="row">
+    <label>目標重量（kg）<input id="pt" type="number" inputmode="decimal" value="102.5" step="0.5"></label>
+    <label>バーの重さ<select id="pb"><option value="20">20kg（男性用）</option><option value="15">15kg（女性用）</option><option value="10">10kg</option></select></label>
+  </div>
+  <div class="chips" id="plates"></div>
+  <p class="note" id="plateNote"></p>
+</section>
+
+<section id="pfc">
+  <h2>増量・減量のカロリーとPFC<small>1日の目安</small></h2>
+  <p class="desc">ミフリン・セントジョー式で基礎代謝を出し、活動量と目的で1日のカロリーとたんぱく質・脂質・炭水化物の量を出します。</p>
+  <div class="row">
+    <label>性別<select id="sx"><option value="m">男性</option><option value="f">女性</option></select></label>
+    <label>年齢<input id="ag" type="number" inputmode="numeric" value="32"></label>
+    <label>身長（cm）<input id="ht" type="number" inputmode="decimal" value="172"></label>
+    <label>体重（kg）<input id="wt" type="number" inputmode="decimal" value="75"></label>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <label>活動量<select id="act">
+      <option value="1.375">軽い（デスクワーク＋週2〜3回トレ）</option>
+      <option value="1.55" selected>ふつう（週3〜5回トレ）</option>
+      <option value="1.725">多い（立ち仕事・肉体労働＋トレ）</option>
+    </select></label>
+    <label>目的<select id="goal">
+      <option value="300">増量（＋300kcal）</option>
+      <option value="0">維持</option>
+      <option value="-500">減量（−500kcal）</option>
+    </select></label>
+    <label>たんぱく質<select id="pk"><option value="2">体重×2g</option><option value="1.6">体重×1.6g</option><option value="2.2">体重×2.2g</option></select></label>
+  </div>
+  <div class="big"><div class="k">1日の目安カロリー</div><div class="v" id="kcal">-</div><div class="k" id="bmr"></div></div>
+  <div class="grid3">
+    <div><b id="pP">-</b><span>たんぱく質（g）</span></div>
+    <div><b id="pF">-</b><span>脂質（g）</span></div>
+    <div><b id="pC">-</b><span>炭水化物（g）</span></div>
+  </div>
+  <p class="note">脂質はカロリーの25%、残りを炭水化物にしています。体重の変化を2〜3週間見て、増えすぎ・減りすぎなら±100〜200kcalずつ調整してください。持病のある人や妊娠中の人は、医師に相談してください。</p>
+</section>
+
+<section id="faq">
+  <h2>よくある質問</h2>
+  <details><summary>1RMはどうやって計算していますか？</summary><p>エプリー式（重量×(1+回数÷30)）とブジツキー式（重量×36÷(37−回数)）の平均です。10回を超えると誤差が大きくなるので、2〜10回で挙げた記録を入れるのがおすすめです。</p></details>
+  <details><summary>1RMを実際に測らなくても大丈夫ですか？</summary><p>計算値は目安なので、毎回の重量設定には十分使えます。本当の1RMを測るときは、補助者をつけて安全に行ってください。</p></details>
+  <details><summary>たんぱく質はどれくらい取ればいいですか？</summary><p>筋肉を増やしたい人向けの目安として、体重1kgあたり1.6〜2.2gがよく使われます。この計算機では、選んだ係数×体重で出しています。</p></details>
+  <details><summary>入力した数字は保存されますか？</summary><p>どこにも送信していません。計算はすべてお使いのスマホの中で行っています。</p></details>
+</section>
+</main>
+<footer>
+  <p>筋トレ計算機｜2026年12月公開。計算結果は目安です。けがや体調に不安があるときは、専門家に相談してください。</p>
+</footer>
+<script>
+const $=id=>document.getElementById(id);
+const f=(n,d=1)=>isFinite(n)?(Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toLocaleString('ja-JP'):'-';
+const rm=(w,r)=>r<=1?w:(w*(1+r/30)+w*36/(37-r))/2;
+const USE={1:'最大挙上（試合・テスト）',2:'高重量の筋力日',3:'高重量の筋力日',4:'筋力向上',5:'筋力向上',6:'筋力と筋肥大',8:'筋肥大',10:'筋肥大',12:'筋肥大・ボリューム',15:'持久・パンプ'};
+function calcRM(){
+  const w=+$('w').value,r=Math.min(+$('r').value,20);
+  if(!(w>0&&r>0)){$('rmv').textContent='-';return}
+  const one=rm(w,r);
+  $('rmv').textContent=f(one)+' kg';
+  $('rmsub').textContent=w+'kg × '+r+'回 から推定';
+  const tb=document.querySelector('#repTable tbody');tb.innerHTML='';
+  [1,2,3,4,5,6,8,10,12,15].forEach(n=>{
+    const x=n===1?one:one/((1+n/30+36/(37-n))/2);
+    tb.insertAdjacentHTML('beforeend','<tr><td>'+n+'回</td><td'+(n===r?' class="hl"':'')+'>'+f(x)+' kg</td><td>'+USE[n]+'</td></tr>');
+  });
+  $('orm').value=Math.round(one*2)/2;calcPct();
+}
+function round(x,s){return s>0?Math.round(x/s)*s:x}
+function calcPct(){
+  const o=+$('orm').value,s=+$('rnd').value;const tb=document.querySelector('#pctTable tbody');tb.innerHTML='';
+  if(!(o>0))return;
+  [[100,1],[95,2],[90,3],[87.5,4],[85,5],[80,'6〜8'],[75,'8〜10'],[70,'10〜12'],[65,'12〜15'],[60,'15〜20'],[50,'ウォームアップ']].forEach(([p,n])=>{
+    tb.insertAdjacentHTML('beforeend','<tr><td>'+p+'%</td><td>'+f(o*p/100)+' kg</td><td class="hl">'+f(round(o*p/100,s),2)+' kg</td><td>'+n+(typeof n==='number'?'回':'')+'</td></tr>');
+  });
+}
+function calcB3(){
+  const b=+$('b3b').value||0,s=+$('b3s').value||0,d=+$('b3d').value||0,w=+$('b3w').value||0,t=b+s+d;
+  $('tot').textContent=f(t,1);$('ratio').textContent=w>0?f(t/w,2)+'倍':'-';
+  const nxt=Math.ceil((t+0.01)/50)*50;$('next').textContent=t>0?'あと'+f(nxt-t,1)+'kg':'-';
+  const tb=document.querySelector('#b3Table tbody');tb.innerHTML='';
+  [['ベンチプレス',b],['スクワット',s],['デッドリフト',d]].forEach(([n,v])=>tb.insertAdjacentHTML('beforeend','<tr><td>'+n+'</td><td>'+(w>0?f(v/w,2)+'倍':'-')+'</td><td>'+(t>0?f(v/t*100,1)+'%':'-')+'</td></tr>'));
+}
+function calcPlate(){
+  const t=+$('pt').value,bar=+$('pb').value,el=$('plates');el.innerHTML='';
+  let side=(t-bar)/2;if(!(side>=0)){$('plateNote').textContent='目標重量がバーより軽いです。';return}
+  const ps=[25,20,15,10,5,2.5,1.25,0.5];const out=[];
+  ps.forEach(p=>{while(side>=p-1e-9){out.push(p);side-=p}});
+  out.forEach(p=>el.insertAdjacentHTML('beforeend','<span class="chip">'+p+'kg</span>'));
+  $('plateNote').textContent=side>1e-6?'片側あと'+f(side,2)+'kg足りません（手持ちのプレートで調整してください）。':'片側にこの順で付ければ '+t+'kg（バー'+bar+'kg込み）になります。';
+}
+function calcPFC(){
+  const m=$('sx').value==='m',a=+$('ag').value,h=+$('ht').value,w=+$('wt').value;
+  if(!(a>0&&h>0&&w>0))return;
+  const bmr=10*w+6.25*h-5*a+(m?5:-161),kc=bmr*(+$('act').value)+(+$('goal').value);
+  const P=w*(+$('pk').value),F=kc*0.25/9,C=Math.max(0,(kc-P*4-F*9)/4);
+  $('kcal').textContent=f(kc,0)+' kcal';$('bmr').textContent='基礎代謝 約'+f(bmr,0)+'kcal';
+  $('pP').textContent=f(P,0);$('pF').textContent=f(F,0);$('pC').textContent=f(C,0);
+}
+['w','r'].forEach(i=>$(i).addEventListener('input',calcRM));
+['orm','rnd'].forEach(i=>$(i).addEventListener('input',calcPct));
+['b3b','b3s','b3d','b3w'].forEach(i=>$(i).addEventListener('input',calcB3));
+['pt','pb'].forEach(i=>$(i).addEventListener('input',calcPlate));
+['sx','ag','ht','wt','act','goal','pk'].forEach(i=>$(i).addEventListener('input',calcPFC));
+calcRM();calcB3();calcPlate();calcPFC();
+</script>
+</body>
+</html>
